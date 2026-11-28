@@ -1,0 +1,558 @@
+════════════════════════════════════════════════════════════════
+  GUIA: ADICIONAR CAMPO "observacao" EM CADA FORMULÁRIO
+  Para descomentar: remova o "//" ou os "<!-- -->" de cada linha
+════════════════════════════════════════════════════════════════
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  CADASTRO  (home/cliente_novo.html + php/cliente_novo.php + js/cliente_novo.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  passo 1 — banco:
+    ALTER TABLE cliente ADD COLUMN observacao TEXT;
+
+  passo 2 — HTML (home/cliente_novo.html):
+    Descomentar o bloco:
+      <!-- <div class="mb-3 mt-3">
+               <label for="observacao" class="form-label">Observação</label>
+               <input type="text" class="form-control" id="observacao" name="observacao" ...>
+               <span class="erro-input" id="erro-observacao"></span>
+           </div> -->
+
+  passo 3 — PHP (php/cliente_novo.php):
+    Descomentar as 3 linhas nos blocos de INSERT:
+      // $observacao = trim($_POST['observacao'] ?? '');
+      // INSERT INTO cliente (nome, email, senha, telefone, observacao, criado_em) VALUES (?,?,?,?,?,NOW())
+      // $stmt->bind_param("sssss", $nome, $email, $senha, $telefone, $observacao);
+    Comentar (ou apagar) as linhas ativas equivalentes sem observacao.
+
+    TIPO bind_param COM observacao: "sssss"
+      s = $nome, s = $email, s = $senha, s = $telefone, s = $observacao
+
+  passo 4 — JS (js/cliente_novo.js):
+    Descomentar:
+      // const observacao = document.getElementById("observacao").value.trim();
+      // fd.append("observacao", observacao);
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  MINHA CONTA  (home/cliente_alterar.html + php/cliente_alterar.php + js/cliente_alterar.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  passo 1 — banco:
+    ALTER TABLE cliente ADD COLUMN observacao TEXT;
+
+  passo 2 — HTML (home/cliente_alterar.html):
+    Descomentar bloco do modo visualização:
+      <!-- <div class="field-row">
+               <div class="field-label">Observação</div>
+               <div class="field-value" id="view-observacao">—</div>
+           </div> -->
+    Descomentar bloco do modo edição:
+      <!-- <div class="campo-grupo">
+               <label for="observacao">Observação</label>
+               <input type="text" id="observacao" name="observacao" ...>
+           </div> -->
+
+  passo 3 — PHP (php/cliente_alterar.php):
+    Descomentar as linhas nos dois UPDATE (com senha e sem senha):
+      // $observacao = trim($_POST['observacao'] ?? '');
+      // UPDATE cliente SET nome=?, email=?, telefone=?, senha=?, observacao=? WHERE id=?
+      // $stmt->bind_param("sssssi", $nome, $email, $telefone, $senha, $observacao, $id);
+      // UPDATE cliente SET nome=?, email=?, telefone=?, observacao=? WHERE id=?
+      // $stmt->bind_param("ssssi", $nome, $email, $telefone, $observacao, $id);
+
+    TIPO bind_param COM observacao (com senha):  "sssssi"
+      s=$nome, s=$email, s=$telefone, s=$senha, s=$observacao, i=$id
+    TIPO bind_param COM observacao (sem senha):  "ssssi"
+      s=$nome, s=$email, s=$telefone, s=$observacao, i=$id
+
+    OBS: cliente_get.php usa SELECT *, não precisa alterar para ler o campo.
+
+  passo 4 — JS (js/cliente_alterar.js):
+    Em buscar() — descomentar:
+      // document.getElementById("view-observacao").textContent = r.observacao || "—";
+      // document.getElementById("observacao").value = r.observacao || "";
+    Em alterar() — descomentar:
+      // const observacao = document.getElementById("observacao").value.trim();
+      // fd.append("observacao", observacao);
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FINANCEIRO  (financeiro/financeiro.html + financeiro/financeiro.php + financeiro/financeiro.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  passo 1 — banco:
+    ALTER TABLE financeiro ADD COLUMN observacao TEXT;
+
+  passo 2 — HTML (financeiro/financeiro.html):
+    No modal #formTransacao, descomentar:
+      <!-- <div class="grupo-input">
+               <label for="observacao">Observação</label>
+               <input type="text" id="observacao" name="observacao" ...>
+           </div> -->
+    No modal #modalEditar, descomentar:
+      <!-- <div class="grupo-input">
+               <label>Observação</label>
+               <input type="text" id="editObservacao" ...>
+           </div> -->
+
+  passo 3 — PHP (financeiro/financeiro.php):
+
+    Bloco ADICIONAR — descomentar e substituir as linhas ativas:
+      // $observacao = trim($_POST['observacao'] ?? '');
+      // INSERT INTO financeiro (cliente_id, tipo, categoria, descricao, observacao, valor, data_financeira) VALUES (?,?,?,?,?,?,?)
+      // $stmt->bind_param("issssds", $cliente_id, $_POST['tipo'], $titulo, $descricao, $observacao, $_POST['valor'], $_POST['data_financeira']);
+
+      TIPO bind_param COM observacao: "issssds"
+        i=$cliente_id, s=tipo, s=categoria(titulo), s=$descricao, s=$observacao, d=valor, s=data_financeira
+
+    Bloco EDITAR — descomentar e substituir:
+      // $observacao = trim($_POST['observacao'] ?? '');
+      // UPDATE financeiro SET tipo=?, categoria=?, descricao=?, observacao=?, valor=?, data_financeira=? WHERE id=? AND cliente_id=?
+      // $stmt->bind_param("ssssdsii", $_POST['tipo'], $titulo, $descricao, $observacao, $_POST['valor'], $_POST['data_financeira'], $_POST['id'], $cliente_id);
+
+      TIPO bind_param COM observacao: "ssssdsii"
+        s=tipo, s=categoria, s=$descricao, s=$observacao, d=valor, s=data_financeira, i=id, i=cliente_id
+
+    Bloco LISTAR — adicionar observacao no SELECT:
+      // SELECT id, tipo, categoria AS titulo, descricao, observacao, valor, data_financeira FROM financeiro WHERE cliente_id=?
+
+  passo 4 — JS (financeiro/financeiro.js):
+    ATENÇÃO: este form usa URLSearchParams, não FormData!
+
+    Em salvarTransacao() — descomentar e substituir:
+      // const observacao = document.getElementById("observacao").value.trim();
+      // const params = new URLSearchParams({ acao: ..., tipo, titulo, descricao, observacao, valor, data_financeira });
+      (comentar/apagar a linha ativa sem observacao)
+
+    Em renderizarTransacoes() — descomentar:
+      // const observacao = escHtml(t.observacao || "");
+      // const observacaoEsc = encodeURIComponent(t.observacao || "");
+      No template (HTML comment dentro do template literal):
+        <!-- ${observacao ? `<div class="card-obs">${observacao}</div>` : ""} -->
+        → remover os "<!-- " e " -->" para ativar
+      No onclick do botão Editar — substituir pela linha comentada acima:
+        <!-- COM OBSERVACAO: onclick="abrirModalEditar(...,'${observacaoEsc}',...)" -->
+        → a ordem dos parâmetros COM observacao é: id, tipo, tituloEsc, descEsc, observacaoEsc, valor, data_financeira
+
+    Em abrirModalEditar() — descomentar assinatura e linha:
+      // Com observacao: function abrirModalEditar(id, tipo, titulo, descricao, observacao, valor, data)
+      // document.getElementById("editObservacao").value = decodeURIComponent(observacao || "");
+
+    Em salvarEdicao() — descomentar e substituir:
+      // const observacao = document.getElementById("editObservacao").value;
+      // body: `acao=editar&id=${id}&tipo=${tipo}&titulo=...&observacao=${encodeURIComponent(observacao)}&valor=...`
+      // t.observacao = observacao;  ← no bloco catch (fallback local)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  DIÁRIO  (diario/diario.html + diario/diario.php + diario/diario.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  passo 1 — banco:
+    ALTER TABLE diario ADD COLUMN observacao TEXT;
+
+  passo 2 — HTML (diario/diario.html):
+    No modal de criação/edição, descomentar:
+      <!-- <div class="grupo">
+               <label for="observacao">Observação</label>
+               <input type="text" id="observacao" name="observacao" ...>
+           </div> -->
+    No modal de visualização, descomentar:
+      <!-- <p id="vizObservacao" class="viz-observacao"></p> -->
+
+  passo 3 — PHP (diario/diario.php):
+    OBS: este arquivo usa helper campo() em vez de $_POST[] diretamente.
+
+    Bloco ADICIONAR — descomentar e substituir:
+      // $observacao = campo('observacao');
+      // INSERT INTO diario (cliente_id, data_entrada, texto, humor, observacao) VALUES (?,?,?,?,?)
+      // $stmt->bind_param('issss', $cliente_id, $data_entrada, $texto, $humor, $observacao);
+
+      TIPO bind_param COM observacao: "issss"
+        i=$cliente_id, s=data_entrada, s=$texto, s=$humor, s=$observacao
+
+    Bloco EDITAR — descomentar e substituir:
+      // $observacao = campo('observacao');
+      // UPDATE diario SET data_entrada=?, texto=?, humor=?, observacao=? WHERE id=? AND cliente_id=?
+      // $stmt->bind_param('ssssii', $data_entrada, $texto, $humor, $observacao, $id, $cliente_id);
+
+      TIPO bind_param COM observacao: "ssssii"
+        s=data_entrada, s=$texto, s=$humor, s=$observacao, i=$id, i=$cliente_id
+
+    Bloco LISTAR — adicionar observacao no SELECT:
+      // SELECT id, data_entrada, texto, humor, observacao, criado_em FROM diario WHERE cliente_id = ?
+
+  passo 4 — JS (diario/diario.js):
+    OBS: neste arquivo $ é atalho para getElementById.
+
+    No submit — descomentar:
+      // const observacao = $('observacao').value.trim();
+      // fd.append('observacao', observacao);
+
+    Em abrirVisualizacao() — descomentar:
+      // const obs = e.observacao || '';
+      // $('vizObservacao').textContent = obs;
+      // $('vizObservacao').style.display = obs ? '' : 'none';
+
+    Em abrirEdicao() — descomentar:
+      // $('observacao').value = e.observacao || '';
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  MEMÓRIAS  (memorias/memorias.html + memorias/memorias.php + memorias/memorias.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  passo 1 — banco:
+    ALTER TABLE memorias ADD COLUMN observacao TEXT;
+
+  passo 2 — HTML (memorias/memorias.html):
+    No formulário, descomentar:
+      <!-- <div class="grupo">
+               <label for="observacao">Observação</label>
+               <input type="text" id="observacao" name="observacao" ...>
+           </div> -->
+    No modal de visualização, descomentar a linha e o container:
+      <!-- <div id="vizObsLinha" ...> -->
+      <!-- <p id="vizObservacao" ...></p> -->
+
+  passo 3 — PHP (memorias/memorias.php):
+
+    Bloco ADICIONAR — descomentar e substituir:
+      // $observacao = trim($_POST['observacao'] ?? '');
+      // INSERT INTO memorias (cliente_id, titulo, descricao, data_memoria, categoria, humor, imagem_url, observacao) VALUES (?,?,?,?,?,?,?,?)
+      // $stmt->bind_param("isssssss", $cliente_id, $titulo, $descricao, $data_memoria, $categoria, $humor, $imagem_url, $observacao);
+
+      TIPO bind_param COM observacao: "isssssss"
+        i=$cliente_id, s=$titulo, s=$descricao, s=$data_memoria, s=$categoria, s=$humor, s=$imagem_url, s=$observacao
+
+    Bloco EDITAR — descomentar e substituir:
+      // $observacao = trim($_POST['observacao'] ?? '');
+      // UPDATE memorias SET titulo=?, descricao=?, data_memoria=?, categoria=?, humor=?, imagem_url=?, observacao=? WHERE id=? AND cliente_id=?
+      // $stmt->bind_param("sssssssii", $titulo, $descricao, $data_memoria, $categoria, $humor, $imagem_url, $observacao, $id, $cliente_id);
+
+      TIPO bind_param COM observacao: "sssssssii"
+        s=$titulo, s=$descricao, s=$data_memoria, s=$categoria, s=$humor, s=$imagem_url, s=$observacao, i=$id, i=$cliente_id
+        ATENÇÃO: $id e $cliente_id são inteiros → "ii" no final, nunca "si" ou "is"
+
+    Bloco LISTAR — adicionar observacao no SELECT:
+      // SELECT id, titulo, descricao, data_memoria, categoria, humor, imagem_url, observacao FROM memorias WHERE cliente_id = ?
+
+  passo 4 — JS (memorias/memorias.js):
+    Em abrirModalEditar() — descomentar:
+      // document.getElementById('observacao').value = m.observacao || '';
+
+    Em abrirModalViz() — descomentar:
+      // document.getElementById('vizObservacao').textContent = m.observacao || '';
+      // document.getElementById('vizObsLinha').style.display = m.observacao ? 'flex' : 'none';
+
+    Em salvarMemoria() — descomentar:
+      // const observacao = document.getElementById('observacao').value.trim();
+      // fd.append('observacao', observacao);
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  METAS  (metas/metas-index.html + metas/metas.php + metas/metas.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  passo 1 — banco:
+    ALTER TABLE metas ADD COLUMN observacao TEXT;
+
+  passo 2 — HTML (metas/metas-index.html):
+    No modal #formMeta, descomentar:
+      <!-- <div class="grupo-input">
+               <label>Observação</label>
+               <input type="text" id="observacao" name="observacao" ...>
+           </div> -->
+    OBS: o atributo name="observacao" é obrigatório para o FormData capturar automaticamente.
+
+  passo 3 — PHP (metas/metas.php):
+
+    Bloco ADICIONAR — descomentar e substituir:
+      // $observacao = trim($_POST['observacao'] ?? '');
+      // INSERT INTO metas (cliente_id, titulo, descricao, data_meta, prioridade, categoria, progresso, status_meta, tasks_json, observacao) VALUES (?,?,?,?,?,?,?,?,?,?)
+      // $stmt->bind_param("isssssisss", $cliente_id, $titulo, $descricao, $data_meta, $prioridade, $categoria, $progresso, $status_meta, $tasks_json, $observacao);
+
+      TIPO bind_param COM observacao: "isssssisss"
+        i=$cliente_id, s=$titulo, s=$descricao, s=$data_meta, s=$prioridade, s=$categoria,
+        i=$progresso, s=$status_meta, s=$tasks_json, s=$observacao
+
+    Bloco EDITAR — descomentar e substituir:
+      // $observacao = trim($_POST['observacao'] ?? '');
+      // UPDATE metas SET titulo=?, descricao=?, data_meta=?, prioridade=?, categoria=?, progresso=?, status_meta=?, tasks_json=?, observacao=? WHERE id=? AND cliente_id=?
+      // $stmt->bind_param("sssssisssii", $titulo, $descricao, $data_meta, $prioridade, $categoria, $progresso, $status_meta, $tasks_json, $observacao, $id, $cliente_id);
+
+      TIPO bind_param COM observacao: "sssssisssii"
+        s=$titulo, s=$descricao, s=$data_meta, s=$prioridade, s=$categoria,
+        i=$progresso, s=$status_meta, s=$tasks_json, s=$observacao, i=$id, i=$cliente_id
+        ATENÇÃO: $progresso é int (i), $id e $cliente_id são int (ii) no final
+
+    Bloco LISTAR — adicionar observacao no SELECT:
+      // SELECT id, titulo, descricao, data_meta, prioridade, categoria, progresso, status_meta, tasks_json, criado_em, observacao FROM metas WHERE cliente_id = ?
+
+  passo 4 — JS (metas/metas.js):
+    OBS: o form usa new FormData(this) → captura TODOS os campos com name automaticamente.
+         Não é necessário fd.append manual para observacao.
+
+    Em criarCardEl() — descomentar:
+      // const observacao = meta.observacao || '';
+      No template (HTML comment dentro do template literal):
+        <!-- ${meta.observacao ? `<div class="card-meta-obs">${escHtml(meta.observacao)}</div>` : ''} -->
+        → remover os "<!-- " e " -->" para ativar
+
+    Em abrirModalEditar() — descomentar:
+      // document.getElementById('observacao').value = meta.observacao || '';
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ADMIN — NOVO ADMINISTRADOR  (admin/adm-index.html + admin/adm_novo_admin.php + admin/adm-index.js)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  passo 1 — banco:
+    ALTER TABLE administrador ADD COLUMN observacao TEXT;
+
+  passo 2 — HTML (admin/adm-index.html):
+    No modal "Novo Administrador", descomentar:
+      <!-- <div class="campo-grupo">
+               <label for="novoAdminObservacao">Observação</label>
+               <input type="text" id="novoAdminObservacao" name="observacao" ...>
+           </div> -->
+
+  passo 3 — PHP (admin/adm_novo_admin.php):
+    Descomentar e substituir:
+      // $observacao = trim($_POST['observacao'] ?? '');
+      // INSERT INTO administrador (email, senha, observacao) VALUES (?, ?, ?)
+      // $stmt->bind_param("sss", $email, $senha, $observacao);
+
+      TIPO bind_param COM observacao: "sss"
+        s=$email, s=$senha, s=$observacao
+
+  passo 4 — JS (admin/adm-index.js):
+    OBS: neste arquivo $ é atalho para getElementById.
+
+    Em criarNovoAdmin() — descomentar:
+      // fd.append('observacao', $('novoAdminObservacao').value.trim());
+
+
+════════════════════════════════════════════════════════════════
+  REGRAS DOS TIPOS DO bind_param
+════════════════════════════════════════════════════════════════
+
+  i  → inteiro   (id, cliente_id, progresso)
+  s  → string    (texto, email, nome, data, status, json, etc.)
+  d  → decimal   (valor monetário — somente em financeiro)
+
+  Quantidade de letras = quantidade de parâmetros. Sempre conferir!
+  $id e $cliente_id são SEMPRE "i", nunca "s".
+  valor (financeiro) é SEMPRE "d", nunca "s".
+
+════════════════════════════════════════════════════════════════
+  COMENTÁRIOS DENTRO DE TEMPLATE LITERALS (JS)
+════════════════════════════════════════════════════════════════
+
+  Dentro de um template literal `` ` ` ``, comentários // não funcionam.
+  Use HTML comments para marcar o código a ativar:
+    <!-- ${expressao} -->
+  Para ativar: remova "<!-- " do início e " -->" do final da linha.
+
+════════════════════════════════════════════════════════════════
+  EXEMPLOS DE OUTROS TIPOS DE CAMPO HTML
+  (substitua "observacao" pelo nome do campo desejado)
+════════════════════════════════════════════════════════════════
+
+  Em todos os casos: id e name são obrigatórios.
+  PHP usa $_POST['nome'] para capturar; JS usa getElementById('nome').
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SELECT (lista suspensa / dropdown)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  HTML:
+    <select id="observacao" name="observacao">
+        <option value="">Selecione...</option>
+        <option value="opcao1">Opção 1</option>
+        <option value="opcao2">Opção 2</option>
+        <option value="opcao3">Opção 3</option>
+    </select>
+
+  PHP:
+    $observacao = trim($_POST['observacao'] ?? '');
+    // bind_param: "s" → string
+
+  JS — ler valor selecionado:
+    const observacao = document.getElementById('observacao').value;
+
+  JS — preencher ao editar:
+    document.getElementById('observacao').value = valorSalvo;
+    // se o valor existir nas options, a opção será selecionada automaticamente
+
+  Banco: ALTER TABLE tabela ADD COLUMN observacao VARCHAR(50);
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  CHECKBOX (caixa de marcação — sim/não)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  HTML:
+    <label>
+        <input type="checkbox" id="observacao" name="observacao" value="1">
+        Texto da opção
+    </label>
+
+  PHP:
+    $observacao = isset($_POST['observacao']) ? 1 : 0;
+    // bind_param: "i" → inteiro (1 = marcado, 0 = desmarcado)
+    // ATENÇÃO: checkbox desmarcado NÃO aparece no $_POST — sempre use isset()!
+
+  JS — ler se está marcado:
+    const observacao = document.getElementById('observacao').checked ? 1 : 0;
+    // OBS: FormData também só captura checkbox quando marcado (igual ao PHP)
+
+  JS — preencher ao editar:
+    document.getElementById('observacao').checked = (valorSalvo == 1);
+
+  Banco: ALTER TABLE tabela ADD COLUMN observacao TINYINT(1) DEFAULT 0;
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  RADIO (escolha única entre opções)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  HTML (todos com mesmo name; id diferente em cada um):
+    <label>
+        <input type="radio" id="obs_a" name="observacao" value="opcaoA"> Opção A
+    </label>
+    <label>
+        <input type="radio" id="obs_b" name="observacao" value="opcaoB"> Opção B
+    </label>
+    <label>
+        <input type="radio" id="obs_c" name="observacao" value="opcaoC"> Opção C
+    </label>
+
+  PHP:
+    $observacao = trim($_POST['observacao'] ?? '');
+    // bind_param: "s" → string (igual ao select)
+
+  JS — ler opção marcada (quando NÃO usa FormData):
+    let observacao = '';
+    document.querySelectorAll('input[name="observacao"]')
+            .forEach(r => { if (r.checked) observacao = r.value; });
+
+  JS — com FormData: captura automaticamente (só precisa do name)
+    // new FormData(form) já pega o radio marcado — nenhuma linha extra
+
+  JS — preencher ao editar:
+    document.querySelectorAll('input[name="observacao"]')
+            .forEach(r => { r.checked = (r.value === valorSalvo); });
+
+  Banco: ALTER TABLE tabela ADD COLUMN observacao VARCHAR(50);
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  TEXTAREA (texto longo / múltiplas linhas)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  HTML:
+    <textarea id="observacao" name="observacao" rows="4"
+              placeholder="Escreva aqui..."></textarea>
+
+  PHP:
+    $observacao = trim($_POST['observacao'] ?? '');
+    // bind_param: "s" → string (igual ao input text)
+
+  JS — ler valor:
+    const observacao = document.getElementById('observacao').value.trim();
+
+  JS — preencher ao editar:
+    document.getElementById('observacao').value = valorSalvo || '';
+
+  Banco: ALTER TABLE tabela ADD COLUMN observacao TEXT;
+  OBS: TEXT guarda texto longo; use VARCHAR(255) para textos curtos.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  NUMBER (campo numérico)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  HTML:
+    <input type="number" id="observacao" name="observacao"
+           min="0" max="100" step="1" placeholder="0">
+
+  PHP — inteiro:
+    $observacao = intval($_POST['observacao'] ?? 0);
+    // bind_param: "i" → inteiro
+
+  PHP — decimal (com casas decimais):
+    $observacao = floatval(str_replace(',', '.', $_POST['observacao'] ?? '0'));
+    // bind_param: "d" → decimal
+
+  JS — ler valor inteiro:
+    const observacao = parseInt(document.getElementById('observacao').value) || 0;
+
+  JS — ler valor decimal:
+    const observacao = parseFloat(document.getElementById('observacao').value) || 0;
+
+  JS — preencher ao editar:
+    document.getElementById('observacao').value = valorSalvo || 0;
+
+  Banco (inteiro): ALTER TABLE tabela ADD COLUMN observacao INT DEFAULT 0;
+  Banco (decimal): ALTER TABLE tabela ADD COLUMN observacao DECIMAL(10,2) DEFAULT 0.00;
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  DATE (seletor de data)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  HTML:
+    <input type="date" id="observacao" name="observacao">
+
+  PHP (retorna "YYYY-MM-DD" ou vazio):
+    $observacao = !empty($_POST['observacao']) ? $_POST['observacao'] : null;
+    // bind_param: "s" → string (MySQL aceita data como string)
+    // use null se o campo for opcional
+
+  JS — ler valor:
+    const observacao = document.getElementById('observacao').value;
+    // retorna "" se vazio, ou "2025-06-01" se preenchido
+
+  JS — preencher ao editar:
+    document.getElementById('observacao').value = valorSalvo || '';
+
+  Banco: ALTER TABLE tabela ADD COLUMN observacao DATE;
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  EMAIL (campo de e-mail)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  HTML:
+    <input type="email" id="observacao" name="observacao"
+           placeholder="exemplo@email.com">
+
+  PHP (igual ao text, o browser valida o formato):
+    $observacao = trim($_POST['observacao'] ?? '');
+    // bind_param: "s" → string
+
+  JS — ler valor:
+    const observacao = document.getElementById('observacao').value.trim();
+
+  JS — preencher ao editar:
+    document.getElementById('observacao').value = valorSalvo || '';
+
+  Banco: ALTER TABLE tabela ADD COLUMN observacao VARCHAR(255);
+
+════════════════════════════════════════════════════════════════
+  RESUMO RÁPIDO — DIFERENÇAS POR TIPO
+════════════════════════════════════════════════════════════════
+
+  Tipo HTML          bind_param   PHP captura com              JS lê com
+  ────────────────   ──────────   ──────────────────────────   ──────────────────────────
+  input text         "s"          trim($_POST['x'] ?? '')      .value.trim()
+  textarea           "s"          trim($_POST['x'] ?? '')      .value.trim()
+  select             "s"          trim($_POST['x'] ?? '')      .value
+  radio              "s"          trim($_POST['x'] ?? '')      querySelectorAll + .checked
+  email              "s"          trim($_POST['x'] ?? '')      .value.trim()
+  date               "s"          $_POST['x'] ?? null          .value  (retorna "YYYY-MM-DD")
+  number (inteiro)   "i"          intval($_POST['x'] ?? 0)     parseInt(.value) || 0
+  number (decimal)   "d"          floatval($_POST['x'] ?? 0)   parseFloat(.value) || 0
+  checkbox           "i"          isset($_POST['x']) ? 1 : 0   .checked ? 1 : 0
+
+  ATENÇÃO checkbox: desmarcado NÃO aparece no $_POST — sempre use isset()!
+  ATENÇÃO radio: todos os botões do grupo devem ter o mesmo name.
+  ATENÇÃO FormData: captura radio/checkbox SÓ quando marcados (igual ao PHP).
+
+════════════════════════════════════════════════════════════════

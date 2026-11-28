@@ -1,0 +1,25 @@
+{
+  "name": "projeto",
+  "version": "1.0.0",
+  "description": "<div align=\"center\">",
+  "main": "index.js",
+  "scripts": {
+  "test": "jest",
+  "test:diario": "jest diario/diario.test.js"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juliana-stonoga/projeto-lumen-v2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/juliana-stonoga/projeto-lumen-v2/issues"
+  },
+  "homepage": "https://github.com/juliana-stonoga/projeto-lumen-v2#readme",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}

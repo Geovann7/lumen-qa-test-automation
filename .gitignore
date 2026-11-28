@@ -1,0 +1,58 @@
+
+# Node.js
+node_modules/
+coverage/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Configurações das IDEs
+.vscode/
+.idea/
+.claude/
+*.iml
+
+# Credenciais e variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Resultados locais de testes
+resultados/
+results/
+output.xml
+log.html
+report.html
+selenium-screenshot-*.png
+
+# Permitir evidências selecionadas e revisadas
+!evidencias/**/output.xml
+!evidencias/**/log.html
+!evidencias/**/report.html
+!evidencias/**/selenium-screenshot-*.png
+
+# Imagens enviadas pelos usuários
+uploads/
+
+# Arquivos temporários
+*.log
+*.tmp
+*.bak
+prova.txt
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos compactados
+*.zip
+*.rar
+*.7z
+
+# Evidências originais aguardando revisão de privacidade
+/evidencias/

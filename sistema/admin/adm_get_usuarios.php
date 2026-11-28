@@ -1,0 +1,41 @@
+﻿<?php
+/**
+ * LÚMEN — admin/adm_get_usuarios.php
+ * Retorna todos os usuários cadastrados.
+ * Acesso restrito ao administrador.
+ */
+
+mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+session_start();
+include_once('../php/conexao.php');
+
+header('Content-Type: application/json; charset=utf-8');
+
+$role_sessao = $_SESSION['usuario']['role'] ?? '';
+if ($role_sessao !== 'admin') {
+    echo json_encode(['status' => 'erro', 'mensagem' => 'Acesso negado.']);
+    exit;
+}
+
+try {
+//SELECT id, nome, email, telefone, observacao, data_escolhida, ativo, criado_em
+    $stmt = $conexao->prepare("
+        SELECT id, nome, email, telefone, ativo, criado_em
+        FROM cliente
+        ORDER BY criado_em DESC
+    ");
+    $stmt->execute();
+    $resultado = $stmt->get_result();
+
+    $tabela = [];
+    while ($linha = $resultado->fetch_assoc()) {
+        $tabela[] = $linha;
+    }
+
+    echo json_encode(['status' => 'ok', 'data' => $tabela]);
+
+} catch (mysqli_sql_exception $e) {
+    error_log('[Lúmen/adm_get_usuarios] ' . $e->getMessage());
+    echo json_encode(['status' => 'erro', 'mensagem' => 'Erro interno no servidor.']);
+}
+?>
